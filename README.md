@@ -5,7 +5,7 @@ Static website. No build step or package installation is needed.
 - Home: `index.html`
 - General website and games privacy policy: `privacy.html`
 - General website and games terms of use: `terms.html`
-- Contact: zucomiceb522@gmail.com
+- Contact: yueqixingtu@gmail.com
 - Copyright: Starlane
 
 Keep `assets/`, `style.css`, `app.js`, and `favicon.svg` alongside the HTML files. All asset paths are relative and work on GitHub Pages. Fonts are local system fonts; no external font requests or analytics scripts are included.
