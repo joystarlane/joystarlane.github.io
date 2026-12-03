@@ -33,3 +33,23 @@ html:not([lang=en]) .hero-welcome h1, .privacy-hero h1{overflow-wrap:anywhere}
   .nav nav .language-picker{font-size:13px;padding:6px 8px}
   .nav nav .nav-contact{display:none}
 }
+
+/* Registered company name and address. Kept in both languages on every page. */
+.legal-identity{font-style:normal;display:grid;gap:22px;max-width:46rem;margin:48px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.legal-identity small{display:block;margin:0 0 8px;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.legal-identity small span+span::before{content:"·";margin:0 8px;letter-spacing:0}
+.legal-name,.legal-address{display:block;color:var(--ink);line-height:1.6;overflow-wrap:break-word}
+.legal-name{font-size:17px;font-weight:700}
+.legal-name+.legal-name,.legal-address+.legal-address{margin-top:2px}
+.legal-address{font-size:15px}
+.legal-identity [lang="zh-Hans"]{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif}
+.privacy-article .legal-identity{margin-top:28px;padding-top:22px}
+footer .legal-identity{margin:0;padding:4px 0 32px;border-top:0}
+footer .legal-name,footer .legal-address{color:#fff4f4}
+footer .legal-identity small{color:#efd5e2}
+@media(max-width:700px){
+  .legal-identity{margin-top:32px;gap:18px}
+  .legal-name{font-size:16px}
+  .legal-address{font-size:14px}
+  footer .legal-identity{margin-top:0;padding-bottom:24px}
+}
