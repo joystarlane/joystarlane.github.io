@@ -174,6 +174,14 @@ zetaglobal.net, 525, RESELLER
 zmaticoo.com, 5135195, RESELLER
 
 # ===== InMobi CN official RESELLER (additional unique rows) =====
+rubiconproject.com, 27052, RESELLER, 0bfd66d529a55807
+pubmatic.com, 163120, RESELLER, 5d62403b186f2ace
+pubmatic.com, 165611, RESELLER, 5d62403b186f2ace
+bigo.sg, ode9zppshu, RESELLER
+rubiconproject.com, 26250, RESELLER
+Optimanetwork.com, 320005, RESELLER
+zetaglobal.net, 551, RESELLER
+limpid.tv, 929556, RESELLER
 mintegral.com, 10003, RESELLER
 thunder-monetize.com, 3905806597, RESELLER
 blis.com, 33, RESELLER, 61453ae19a4b73f4
