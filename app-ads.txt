@@ -917,6 +917,8 @@ bold-win.com, 1145, RESELLER, 71746737d0bab951
 rubiconproject.com, 27714, RESELLER, 0bfd66d529a55807
 
 # ===== BIGO Ads RESELLER =====
+genieesspv.jp, s29, RESELLER
+triplelift.com, 14860, RESELLER, 6c33edb13117fd86
 adingenious.com, 70392, RESELLER
 start.io, 115550145, RESELLER
 rubiconproject.com, 27026, RESELLER, 0bfd66d529a55807
