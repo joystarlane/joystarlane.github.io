@@ -161,3 +161,9 @@ label.occasion{padding:4px 5px 4px 12px;cursor:pointer}
 }
 @media(hover:hover){.download-game:hover{filter:brightness(1.05)}}
 @media(prefers-reduced-motion:reduce){.download-game:before{display:none}}
+/* The expanded browser toolbar also takes space on phones. */
+@media(max-width:520px) and (max-height:850px){
+  .finished .actions{margin-top:13px}
+  #stores{margin-top:12px;padding-top:10px}
+  .look canvas{width:min(100%,18vh);width:min(100%,max(110px,18svh))}
+}
