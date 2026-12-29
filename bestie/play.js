@@ -10,7 +10,8 @@
   let lang = [new URLSearchParams(location.search).get('lang'),
     ...(navigator.languages || [navigator.language]).map(code => code.toLowerCase().split('-')[0])
   ].find(hasLanguage) || 'en';
-  let t, round, choices, guessing, preview, pending, epoch = 0;
+  const scenes = ['Park','Date','School','Shopping','Cafe','Picnic','Sports','Birthday','Concert','Office','Banquet'];
+  let t, round, choices, guessing, pending, epoch = 0;
   const sound = button('', '', () => {
     muted = !muted;
     if (muted) {
@@ -108,12 +109,19 @@
     guessing = !!location.hash || /\/(game|play|result)\//.test(location.pathname);
     round = guessing ? (params.getAll('q').length === 1 && quiz.decode(params.get('q'))) : quiz.make();
     choices = [];
-    preview = false;
     render();
   }
   function create() {
+    const previous = round && round.theme;
     history.replaceState(null, '', '/bestie/?lang=' + lang);
-    load();
+    // Give a returning player a different occasion without an extra start screen.
+    guessing = false;
+    choices = [];
+    if (previous >= 1 && previous <= 10) {
+      const next = 1 + Math.floor(Math.random() * 9);
+      round = quiz.make(next >= previous ? next + 1 : next);
+    } else round = quiz.make();
+    render();
   }
   function el(tag, cls, text) {
     const elem = document.createElement(tag);
@@ -185,6 +193,35 @@
     artwork.append(face);
     artwork.firstChild.hidden = true;
   }
+  // The first web challenges used theme 0 with the date backdrop.
+  // 1001 is the game's special tutorial in the amusement park.
+  function themeIndex() {
+    return round.theme === 1001 ? 0 : (round.theme > 0 && round.theme < scenes.length ? round.theme : 1);
+  }
+  function themeName() { return t.themes[themeIndex()]; }
+  function occasion(step) {
+    const editable = !guessing && step === 0;
+    const badge = el(editable ? 'label' : 'div', 'occasion');
+    badge.append(el('span','', t.themeLabel), el('strong','',themeName()));
+    if (editable) {
+      const view = epoch;
+      const select = el('select');
+      select.setAttribute('aria-label',t.switchTheme);
+      t.themes.slice(1).forEach((name,i) => {
+        select.add(new Option(name, i + 1, false, round.theme === i + 1));
+      });
+      select.onchange = () => {
+        const id = Number(select.value);
+        if (pending || view !== epoch || guessing || choices.length || id === round.theme) return;
+        play('click');
+        round = quiz.make(id);
+        render();
+        stage.querySelector('.occasion select')?.focus({preventScroll:true});
+      };
+      badge.append(el('b','',t.switchTheme + ' ▾'), select);
+    }
+    return badge;
+  }
   function question() {
     const step = choices.length;
     heading(guessing ? t.guess : t.make, guessing ? t.guessHint : t.makeHint);
@@ -243,20 +280,15 @@
     const divider = el('span','divider','♥');
     divider.setAttribute('aria-hidden','true');
     cards.append(divider);
-    stage.append(progress, cards, line(choices));
+    const info = el('div','round-info');
+    info.append(occasion(step),progress);
+    stage.append(info, cards, line(choices));
     window.BestieModel?.preload(round.pairs[step]);
-    if (step === 3) new Image().src = backdrop();
     if (step) stage.append(button('quiet','‹  ' + t.back, undo));
     else stage.append(el('p','note', t.tips));
-    if (preview) stage.append(button('quiet', t.yourLook, endPreview));
     if (step < 5) {
       for (const id of round.pairs[step + 1]) new Image().src = '/bestie/art/' + id + '.png';
     }
-  }
-  function endPreview() {
-    preview = guessing = false;
-    choices = round.answers.slice();
-    render();
   }
   function shareURL() {
     const path = guessing ? 'result' : 'play';
@@ -279,9 +311,7 @@
     }
   }
   function backdrop() {
-    const themes = ['Date','School','Shopping','Cafe','Picnic','Sports','Birthday','Concert','Office','Banquet'];
-    const name = round.theme === 1001 ? 'Park' : themes[round.theme - 1] || 'Date';
-    return '/bestie/scenes/' + name + '.jpg';
+    return '/bestie/scenes/' + scenes[themeIndex()] + '.jpg';
   }
   function runway() {
     if (!window.BestieModel) return;
@@ -317,16 +347,18 @@
   function result() {
     const score = guessing ? quiz.score(round,choices) : 0;
     if (guessing) {
-      heading(t.score.replace('{n}',score), score === 6 ? t.perfect : score >= 4 ? t.close : t.different);
+      heading(t.score.replace('{n}',score), themeName() + ' · ' + (score === 6 ? t.perfect : score >= 4 ? t.close : t.different));
       runway();
       stage.append(line(choices,true));
     } else {
       round.answers = choices.slice();
-      heading(t.done, t.invite);
+      heading(t.done, t.inviteTheme.replace('{theme}',themeName()));
       runway();
       stage.append(line(choices));
     }
-    const message = guessing ? t.resultText.replace('{n}',score) : t.invite;
+    const message = guessing
+      ? t.resultTheme.replace('{theme}',themeName()).replace('{score}',score)
+      : t.shareTheme[themeIndex()];
     const url = shareURL();
     const main = button('action', (guessing ? t.returnScore : t.send) + '  ↗', async () => {
       if (!navigator.share) return copy(message + '\n' + url);
@@ -342,22 +374,16 @@
     });
     const actions = el('div','actions');
     actions.append(main, button('action alt', guessing ? t.create : t.again, create));
-    const links = el('div','links');
-    links.append(button('quiet',t.copy, () => copy(url)));
-    if (!guessing) {
-      links.append(button('quiet',t.try, () => {
-        guessing = preview = true;
+    stage.append(actions);
+    find('#replay')?.remove();
+    if (guessing) {
+      const replay = button('quiet',t.replay, () => {
         choices = [];
         render();
-      }), button('quiet', t.edit, undo));
-    } else {
-      links.append(button('quiet',t.replay, () => {
-        choices = [];
-        render();
-      }));
-      if (preview) links.append(button('quiet',t.yourLook,endPreview));
+      });
+      replay.id = 'replay';
+      find('#more').before(replay);
     }
-    stage.append(actions, links);
     find('#stores').hidden = false;
   }
   function render(fromPick = false, covered = false) {
@@ -372,6 +398,9 @@
     status.replaceChildren();
     find('#stores').hidden = true;
     document.body.classList.toggle('finished', choices.length === 6);
+    document.body.classList.toggle('themed', !!round);
+    if (round) document.body.style.setProperty('--scene','url(' + backdrop() + ')');
+    else document.body.style.removeProperty('--scene');
     if (!round) {
       heading(t.title,t.bad);
       stage.append(button('action', t.newGame, create));

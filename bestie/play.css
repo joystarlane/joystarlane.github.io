@@ -41,23 +41,20 @@ h2{font-weight:700;font-size:16px;margin:12px 0 8px}
 .mark.yes{background:#128569}
 .action{--shade:#ff79ac;--accent:#cf226b;min-height:52px;padding:11px 16px;font-size:18px}
 .action.alt{background:#fff;color:#984378;box-shadow:0 2px 0 #ebc2df;text-shadow:none}
-.actions,.links,#stores{display:flex;align-items:center;justify-content:center;gap:12px}
+.actions,#stores{display:flex;align-items:center;justify-content:center;gap:12px}
 .actions{margin:24px auto 6px;max-width:480px;align-items:stretch}
-.links{gap:2px 14px;flex-wrap:wrap}
 .quiet{color:#85406f;font-size:15px;min-height:43px;text-decoration:underline;text-underline-offset:4px;font-weight:700;padding:4px}
 #status:not(:empty){margin:12px auto;font-size:15px;color:var(--pink)}
 textarea{display:block;margin:8px auto;width:100%;border:1px solid #ce8eaf;font:16px/1.3 monospace;min-height:5em;border-radius:12px;padding:8px}
 #stores{flex-direction:column;gap:0;border-top:1px solid #e7cddd;margin:12px auto 0;padding-top:16px}
 #stores[hidden]{display:none}
-#stores a{display:block;padding:12px 14px;font-weight:700;color:#663180}
-#stores a:first-child{background:#542049;color:white;border-radius:24px;min-width:65%}
-#stores a span:first-child{margin-right:6px;color:#ffdda2}
+#stores .secondary a{display:block;padding:12px 14px;font-weight:700;color:#663180}
 @media (hover:hover){.cards button:enabled:hover{transform:translateY(-5px)}.action:hover{filter:brightness(1.06)}}
 button:active{transform:scale(.96)}
 @keyframes arrive{0%{opacity:0;transform:translateY(5px) scale(.87)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
 @keyframes bounce{50%{transform:scale(.94)}100%{transform:scale(1.035)}}
 .picked{animation:bounce .22s both}
-@media(max-width:480px){.actions{flex-direction:column;gap:9px}.action{min-height:46px}.brand{font-size:18px}.brand img{width:29px}header{gap:6px}.cards strong{font-size:16px}.cards button{border-width:3px}header select{max-width:35%}}
+@media(max-width:480px){.actions{gap:9px}.action{min-height:46px}.brand{font-size:18px}.brand img{width:29px}header{gap:6px}.cards strong{font-size:16px}.cards button{border-width:3px}header select{max-width:35%}}
 @media(max-height:660px){main{padding:8px 0}h1{margin-top:8px}.hint{margin-bottom:8px}.cards .art{margin:4% auto;max-width:24vh}.note{padding:3px}.slots{margin-bottom:5px}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
 /* A framed stage, matching the in-game settlement card. */
@@ -88,3 +85,79 @@ body:has(.privacy[open]){overflow:hidden}
 @media(max-height:710px){.look canvas{width:min(100%,18vh)}.finished .hint{font-size:13px}.finished .slots{width:84%}.finished .action{min-height:42px;font-size:16px}.look{padding:6px 0 12px}}
 @media(prefers-reduced-motion:reduce){.look canvas.ready{animation:none}}
 .portrait{position:absolute;inset:0;border-radius:50%;width:100%;height:100%;background:radial-gradient(ellipse,#fff,#fffc 60%,#fff1);box-shadow:0 2px 0 #fff}
+
+/* The quiz and both looks share one original game backdrop. */
+body.themed:not(.finished){
+  background-color:#faecf8;
+  background-image:linear-gradient(180deg,#fff5fb8c,#fff9fc38 44%,#fff5f986 80%,#fff5faeb),var(--scene);
+  background-size:cover;
+  background-position:center 54%;
+  background-repeat:no-repeat;
+}
+.themed:not(.finished) .brand,.themed:not(.finished) footer a,
+.themed:not(.finished) .quiet,.themed:not(.finished) .note,
+.themed:not(.finished) .hint,.themed:not(.finished) h1{
+  color:#56214b;
+  text-shadow:0 0 3px #fff,0 1px 6px #fff,0 1px 10px #fff;
+}
+.themed:not(.finished) .hint{font-weight:650}
+.themed:not(.finished) .note{font-weight:600}
+.round-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px}
+.round-info .progress{gap:8px;padding:5px 6px 5px 12px;font-size:15px}
+.occasion{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:14px;font-weight:700;color:#76406a;background:#fffcfe;border:2px solid #fff;
+  border-radius:26px;box-shadow:0 3px 8px #73326526;min-height:40px;padding:5px 13px;
+}
+.occasion strong{color:#a42563;font-size:16px}
+label.occasion{padding:4px 5px 4px 12px;cursor:pointer}
+.occasion b{color:white;background:linear-gradient(#ff82bb,#d52775 77%);text-shadow:0 1px 2px #7a144d77;border-radius:40px;padding:5px 10px;line-height:1.28}
+.occasion select{position:absolute;inset:0;width:100%;height:100%;max-width:none;min-height:0;opacity:0;font-size:16px}
+.occasion:focus-within{outline:3px solid #9a49b0;outline-offset:2px}
+.themed:not(.finished) header select,.themed:not(.finished) header button{background:#fff9fcf2}
+@media(min-width:800px){
+  body.themed:not(.finished){background-position:center 45%;background-image:linear-gradient(90deg,#fbe9f9c9,#fff5fb60 30%,#fff5fb60 70%,#e7f2ffc9),var(--scene)}
+}
+@media(max-width:480px){
+  .round-info{gap:6px}
+  .occasion{font-size:13px;gap:5px}
+  .occasion strong{font-size:15px}
+  .occasion b{padding:5px 8px}
+  .progress b{font-size:13px}
+}
+@media(max-height:710px){
+  .themed:not(.finished) .logo{display:none}
+  .themed:not(.finished) main{padding-top:2px}
+  .themed:not(.finished) .hint{margin-bottom:8px}
+}
+
+/* Keep a clear boundary between playing/sharing and leaving for the store. */
+.finished .actions{width:min(100%,460px);margin:16px auto 0;gap:10px}
+.finished .actions .action{flex:1;min-width:0;padding:10px 9px;font-size:clamp(15px,3.7vw,18px);line-height:1.22;text-wrap:balance}
+#stores{width:min(100%,460px);margin:16px auto 0;padding-top:14px;border-color:#d893bc70}
+.download-game{
+  isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;
+  justify-content:space-between;gap:9px;width:100%;min-height:82px;padding:8px 13px 8px 9px;
+  border:3px solid #fff;border-radius:26px;
+  background:radial-gradient(ellipse at 45% 0%,#fffbdcaa,transparent 75%),
+    linear-gradient(180deg,#fff4b5,#ffce3e 52%,#ffad23 90%,#ff8c19);
+  box-shadow:0 0 0 2px #ffa23d,0 5px 0 1px #e67036,0 10px 17px #cc645738,inset 0 2px 4px white,inset 0 -2px 4px #ff9026;
+  color:#802848;
+}
+.download-game img{border-radius:16px;border:2px solid #fff;box-shadow:0 3px 4px #a5415245}
+.download-game svg{width:40px;min-width:34px;aspect-ratio:1;border-radius:50%;color:white;background:#d85038;box-shadow:0 1px 4px #d45e41aa,inset 0 -2px 0 #b33136;padding:4px}
+.store-text{display:grid;gap:3px;justify-items:center;line-height:1.18;text-shadow:0 1px 1px #ffffffe0}
+.store-text strong{font-weight:950;font-size:clamp(18px,5.4vw,24px);letter-spacing:-.03em;text-wrap:balance}
+.store-text small{font-size:13px;letter-spacing:.02em;font-weight:bold}
+.download-game:before{content:"";position:absolute;inset:-60% auto -60% -40%;width:20%;z-index:-1;transform:skewX(-24deg);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:glint 3.8s .8s 2}
+@keyframes glint{0%{left:-40%}37%,100%{left:145%}}
+#stores .secondary{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:13px;gap:0 14px}
+#stores .secondary a,#stores .secondary button{font-size:14px;padding:10px 2px;color:#70376b}
+@media(max-width:370px){
+  .download-game{padding:7px;gap:6px;min-height:72px;border-radius:22px}
+  .download-game img{width:49px;height:49px;border-radius:12px}
+  .download-game svg{width:34px}
+  .finished .actions .action{font-size:14px}
+}
+@media(hover:hover){.download-game:hover{filter:brightness(1.05)}}
+@media(prefers-reduced-motion:reduce){.download-game:before{display:none}}
