@@ -1,0 +1,71 @@
+name: Publish Starlane to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starlane-cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'joystarlane/joystarlane.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: cloudflare-pages
+      url: https://joystarlane.com/
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install locked Wrangler CLI
+        run: npm ci --prefix _tools --ignore-scripts --no-fund --no-audit
+      - name: Check that this commit is still at the tip of main
+        id: revision
+        run: |
+          tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test -n "$tip"
+          if [[ "$tip" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::A newer commit is on main. Skipping this deployment."
+          fi
+      - name: Publish the committed site
+        if: steps.revision.outputs.current == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
+          : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare Pages token}"
+          export PATH="$GITHUB_WORKSPACE/_tools/node_modules/.bin:$PATH"
+          _tools/publish-cloudflare.sh
+      - name: Check production HTTPS and app-ads.txt
+        if: steps.revision.outputs.current == 'true'
+        run: |
+          for host in joystarlane.com www.joystarlane.com; do
+            for delay in 0 5 10 15 30; do
+              sleep "$delay"
+              url="https://$host/app-ads.txt?revision=$GITHUB_SHA"
+              if [[ "$(curl -fsS --max-time 15 -o "$RUNNER_TEMP/ads" -w '%{http_code}' "$url")" == 200 ]] &&
+                 cmp -s app-ads.txt "$RUNNER_TEMP/ads"; then
+                echo "$host serves the expected app-ads.txt"
+                break
+              fi
+              if [[ "$delay" == 30 ]]; then
+                echo "::error::Cannot verify app-ads.txt on $host"
+                exit 1
+              fi
+            done
+          done

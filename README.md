@@ -24,7 +24,11 @@ The language menu follows the game's 12 supported languages. Use `?lang=ja`, for
 
 ## Dual hosting
 
-Publish main to GitHub Pages as before. Also run `_tools/publish-cloudflare.sh` with Wrangler from a clean checkout of that same revision. The Cloudflare Pages project `joystarlane` serves the branded domain, while GitHub Pages keeps historical QR codes, challenge links, privacy URLs and /app-ads.txt available directly. Do not add a CNAME to the GitHub repository. Check /app-ads.txt byte-for-byte on both hosts after publications. The Cloudflare upload is a separate deployment and does not automatically follow git pushes.
+Push to `main` once. GitHub Pages serves the legacy hostname and the [Cloudflare Pages workflow](https://github.com/joystarlane/joystarlane.github.io/actions/workflows/cloudflare-pages.yml) deploys the same commit to `joystarlane.com` and `www.joystarlane.com`. The two deployments run independently. Keep GitHub Pages on the repository root without a custom domain so old links and `/app-ads.txt` remain available directly.
+
+The workflow uses the `cloudflare-pages` environment, restricted to the `main` branch. Set `CLOUDFLARE_ACCOUNT_ID` as an environment variable and `CLOUDFLARE_API_TOKEN` as an encrypted environment secret with Pages Write on the owning account. The token is available only to the publish step. Keep internal files under `_tools/` or in dot directories. The GitHub verification HTML stays on the legacy host.
+
+Each deployment checks the public files before uploading and verifies `/app-ads.txt` on both branded hosts. To retry, use **Run workflow** on the current `main` revision. Older revisions are skipped. To roll back, revert the change on `main`. For emergency manual publication, run `_tools/publish-cloudflare.sh` with an authenticated Wrangler CLI from a clean, committed checkout.
 
 ## Bestie Style Quiz
 
