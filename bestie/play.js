@@ -306,7 +306,9 @@
   }
   function shareURL() {
     const path = guessing ? 'result' : 'play';
-    return location.origin + '/bestie/' + path + '/#q=' + quiz.encode(round);
+    const origin = ['joystarlane.github.io', 'www.joystarlane.com'].includes(location.hostname)
+      ? 'https://joystarlane.com' : location.origin;
+    return origin + '/bestie/' + path + '/#q=' + quiz.encode(round);
   }
   async function copy(text) {
     const view = epoch;

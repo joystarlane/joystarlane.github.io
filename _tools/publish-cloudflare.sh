@@ -14,16 +14,6 @@ tar xf "$dir/site.tar" -C "$dir/site"
 # Serve the same static snapshot on both hosts. Avoid a generic SPA fallback
 # for missing files, especially for ad platform crawlers and invalid invites.
 printf '%s\n' '<!doctype html><title>Page not found</title><h1>Page not found</h1><a href="/">Starlane</a>' > "$dir/site/404.html"
-python3 - "$dir/site" <<'PY'
-import sys
-from pathlib import Path
-root = Path(sys.argv[1])
-for file in root.rglob('*.html'):
-    html = file.read_text().replace('https://joystarlane.github.io/', 'https://joystarlane.com/')
-    if file.name == 'index.html' and file.parent == root:
-        html = html.replace('</head>', '<link rel="canonical" href="https://joystarlane.com/">\n</head>')
-    file.write_text(html)
-PY
 cmp app-ads.txt "$dir/site/app-ads.txt"
 revision=$(git rev-parse HEAD)
 cd "$dir"

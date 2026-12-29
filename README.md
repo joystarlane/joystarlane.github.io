@@ -8,15 +8,15 @@ Static website. No build step or package installation is needed.
 - Contact: yueqixingtu@gmail.com
 - Copyright: Starlane
 
-Keep `assets/`, `style.css`, `home.css`, `locales.js`, `analytics.js`, `app.js`, and `favicon.svg` alongside the HTML files. Serve from the root of joystarlane.github.io. Cloudflare Web Analytics loads only on the GitHub Pages hostname and the two official .com hostnames. The homepage serves local Nunito and Fraunces font files with licenses under `assets/fonts/`. Game icons, featured graphics and screenshots come from Starlane’s Google Play listings. The preview outfits use the Bestie model and the six pairs in quiz.js.
+Keep `assets/`, `style.css`, `home.css`, `locales.js`, `analytics.js`, `app.js`, and `favicon.svg` alongside the HTML files. Serve from the root of https://joystarlane.com/ and https://joystarlane.github.io/. Cloudflare Web Analytics loads only on the GitHub Pages hostname and the two official .com hostnames. The homepage serves local Nunito and Fraunces font files with licenses under `assets/fonts/`. Game icons, featured graphics and screenshots come from Starlane’s Google Play listings. The preview outfits use the Bestie model and the six pairs in quiz.js.
 
 Preview: run `python3 -m http.server 8765` in this directory and open http://localhost:8765/.
 
-GitHub Pages: publish the repository root from the main branch. Expected privacy URL (unless a custom domain is configured): https://joystarlane.github.io/privacy.html
+Privacy policy at https://joystarlane.com/privacy
 
 The policy describes services currently integrated in the game SDK. Review it whenever a game's data practices or providers change, and keep store Data safety declarations consistent with the shipped build.
 
-Terms URL: https://joystarlane.github.io/terms.html
+Terms at https://joystarlane.com/terms
 
 Keep the terms consistent with the actual game features, purchase descriptions and store policies. Publishing the page does not implement in-game notice or acceptance.
 
@@ -28,7 +28,7 @@ Publish main to GitHub Pages as before. Also run `_tools/publish-cloudflare.sh` 
 
 ## Bestie Style Quiz
 
-Open `/bestie/` to create a quiz. The game sends `/bestie/game/#q=…`, browser creators send `/bestie/play/#q=…` and score messages link to `/bestie/result/#q=…`. These entry pages use the same scripts. Keep the four HTML files in sync. Cloudflare page visits by path give an estimate of visits through each kind of link. They do not count shares or installs.
+Open `/bestie/` to create a quiz. The game sends `/bestie/game/#q=…`, browser creators send `/bestie/play/#q=…` and score messages link to `/bestie/result/#q=…`. These entry pages use the same scripts. Keep the four HTML files and /ig/index.html in sync. New challenges and results from all three production hosts share the joystarlane.com origin. Cloudflare page visits by path give an estimate of visits through each kind of link. They do not count shares or installs.
 
 Keep version 1 of the 30-byte challenge readable. Do not expire a code, renumber an item or remove its art when refreshing the selection pool. The URL fragment contains no player identifier. Anyone with the link can read its choices. No account, server-side storage, rewards or automatic replies are involved.
 
