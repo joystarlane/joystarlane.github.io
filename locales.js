@@ -52,7 +52,7 @@ const starlaneLocales = {
   const supported = code => Object.prototype.hasOwnProperty.call(starlaneLocales, code);
   const requested = url.searchParams.get('lang');
   const browser = (navigator.languages || [navigator.language]).map(code => (code || '').toLowerCase().split('-')[0]).find(supported);
-  const code = supported(requested) ? requested : browser || 'en';
+  const code = supported(requested) ? requested : document.body.classList.contains('home') ? 'en' : browser || 'en';
   const locale = starlaneLocales[code];
   const [language, home, play, studio, contact, privacy, terms, skip, top, full, guide] = locale[1].split('|');
   const page = /(?:privacy|terms)\.html$/.exec(url.pathname)?.[0];
@@ -90,6 +90,7 @@ const starlaneLocales = {
     const titles = {"en":"Bestie Style Quiz","zh":"闺蜜默契测试","es":"Test de amistad y estilo","pt":"Teste de sintonia","fr":"Quiz de style entre amies","de":"Style-Quiz für Besties","id":"Kuis Gaya Sahabat","ja":"親友とのシンクロ度テスト","ko":"단짝 취향 테스트","ru":"Тест для лучших подруг","vi":"Thử độ ăn ý với bạn thân","th":"ทดสอบใจเพื่อนซี้"};
     bestie.href = 'bestie/?lang=' + code;
     set('.bestie-link strong', titles[code] || titles.en);
+    set('.quiz-name', titles[code] || titles.en);
   }
   if (code === 'en') return;
   set('.skip', skip);
@@ -204,30 +205,36 @@ const starlaneLocales = {
   }
 
   const h = locale[2].split('|');
-  const fields = [
-    '.hero-welcome h1', '.hero-welcome p', '.hero-welcome .button',
-    '.section-top h2', '.section-top > p', '.card-top > span:first-child',
-    '.tiny-pill', '.palette-row > p', null, null, null, null, null, null,
-    '.play-note h3', '.play-note > p', '.focus-item:nth-of-type(1) h4', '.focus-item:nth-of-type(1) p',
-    '.focus-item:nth-of-type(2) h4', '.focus-item:nth-of-type(2) p',
-    '.focus-item:nth-of-type(3) h4', '.focus-item:nth-of-type(3) p',
-    '.studio-grid h2', '.studio-story .large-copy', '.studio-story > p:nth-of-type(2)',
-    '.studio-story > p:nth-of-type(3)', '.studio-facts > div:first-child small',
-    '.studio-facts > div:first-child span', '.studio-facts > div:last-child small',
-    '.studio-facts > div:last-child span', '.contact-heading h2', '.contact-bottom p',
-    '.company strong', '.company p'
-  ];
-  fields.forEach((selector, i) => { if (selector) set(selector, h[i]); });
-  document.title = 'Starlane — ' + h[32];
+  // Homepage controls, game descriptions and the featured quiz.
+  const games = {
+    zh: "我们的游戏|发邮件|Google Play 开发者主页|下载至|发邮件反馈|花园换色试玩|查看图集|开发者主页|天鹅绒礼服还是柔软针织衫？左右二选一，从海滨派对到时尚对决，搭出你的风格。|沿虚线描出轮廓，再轻轻涂上颜色。听着铅笔的沙沙声，看一只小驯鹿跃然纸上。|梳开打结的毛发，冲去泡泡，再吹得蓬蓬松松。找对抚摸的节奏，听听小猫的呼噜声。|闺蜜有多懂你？|选个主题，做六次选择，搭一套衣服。把挑战发给好友，看看她猜中的穿搭和你选的像不像。|圣诞|海滨|宫廷|创建我的挑战|关闭|上一张|下一张",
+    es: "Juegos|Escríbenos|Starlane en Google Play|Descargar en|Enviar comentarios|Colorea el jardín|Ver galería|Perfil de desarrollador|¿Vestido de terciopelo o jersey? Elige cada prenda y luce tu estilo en una fiesta en la playa o en un duelo de moda.|Sigue los puntos y desliza el lápiz. Escucha el suave trazo mientras un reno cobra vida.|Desenreda el pelo, aclara la espuma y sécalo con cariño. Encuentra el ritmo que hace ronronear al gatito.|¿Cuánto te conoce tu amiga?|Elige un tema y crea tu look en seis pasos. Comparte el test y comparad los dos looks.|Navidad|Playa|Palacio|Crear mi test|Cerrar|Anterior|Siguiente",
+    pt: "Jogos|E-mail|Starlane no Google Play|Baixe no|Enviar opinião|Colorir o jardim|Ver galeria|Página do desenvolvedor|Vestido de veludo ou blusa de tricô? Escolha cada peça para uma festa na praia ou uma batalha de moda.|Siga o pontilhado e deslize o lápis pelo desenho. Ouça o som suave enquanto a rena ganha vida.|Desembarace o pelo, enxágue e seque. Faça carinho no ritmo certo e escute o gatinho ronronar.|Sua amiga conhece seu estilo?|Escolha um tema e monte um look em seis passos. Envie o teste e compare os looks.|Natal|Praia|Palácio|Criar meu teste|Fechar|Anterior|Próxima",
+    fr: "Nos jeux|Écrivez-nous|Starlane sur Google Play|Disponible sur|Donner mon avis|Colorier le jardin|Voir la galerie|Page du développeur|Robe en velours ou pull douillet ? Compose ta tenue pour une fête à la plage ou un duel de mode.|Suis les pointillés, puis colorie au doux son du crayon. Un petit renne prend vie sous tes yeux.|Démêle les poils, rince la mousse et sèche le pelage. Trouve le bon rythme pour faire ronronner ton chat.|Ton amie connaît-elle ton style ?|Choisis un thème et crée ta tenue en six étapes. Envoie le quiz à une amie et comparez vos tenues.|Noël|Plage|Palais|Créer mon quiz|Fermer|Précédente|Suivante",
+    de: "Unsere Spiele|E-Mail|Starlane bei Google Play|Jetzt bei|Feedback senden|Garten färben|Galerie ansehen|Entwicklerseite|Samtkleid oder Kuschelpulli? Wähle jedes Teil für die Strandparty oder das Modeduell.|Verbinde die Punkte und male das Bild aus. Beim leisen Kratzen des Stifts erwacht ein Rentier zum Leben.|Bürste das Fell, spüle den Schaum ab und föhne es flauschig. Finde heraus, wann die Katze schnurrt.|Wie gut kennt dich deine Freundin?|Wähle ein Thema und stelle in sechs Schritten dein Outfit zusammen. Schick das Quiz weiter und vergleicht eure Looks.|Weihnachten|Strand|Palast|Quiz erstellen|Schließen|Zurück|Weiter",
+    id: "Game kami|Email|Starlane di Google Play|Unduh di|Kirim masukan|Warnai taman|Lihat galeri|Halaman developer|Gaun beludru atau rajutan hangat? Pilih satu per satu untuk pesta pantai atau duel busana.|Ikuti garis putus-putus dan warnai gambarnya. Dengarkan goresan pensil saat rusa kecil mulai tampak hidup.|Sisir bulu kusut, bilas busa dan keringkan. Temukan irama belaian yang membuat kucing mendengkur.|Seberapa dekat sahabatmu?|Pilih tema dan buat gaya dalam enam pilihan. Kirim kuis ke teman lalu bandingkan gaya kalian.|Natal|Pantai|Istana|Buat kuis|Tutup|Sebelumnya|Berikutnya",
+    ja: "ゲーム一覧|メール|Google Play の開発者ページ|ダウンロード|感想を送る|花の色あそび|画像を見る|開発者ページ|ベルベットのドレス、それともニット？ 左右から選んで、海辺のパーティーやファッション対決にぴったりのコーデを作ろう。|点線をなぞって色を塗ろう。鉛筆のさらさらという音とともに、小さなトナカイが姿を現します。|毛をとかして泡を流し、ふわふわに乾かそう。心地よいリズムでなでると、猫がゴロゴロと喉を鳴らします。|親友はあなたの好みを当てられる？|テーマを選んで、6回の選択でコーデを完成。クイズを友達に送って、ふたりのコーデを見比べよう。|クリスマス|海辺|宮殿|クイズを作る|閉じる|前へ|次へ",
+    ko: "게임 모음|이메일|Google Play 개발자 페이지|다운로드|의견 보내기|꽃밭 색칠하기|갤러리 보기|개발자 페이지|벨벳 드레스와 포근한 니트 중 하나를 골라 보세요. 해변 파티에서 패션 대결까지 나만의 스타일을 완성해요.|점선을 따라 그린 뒤 색을 칠해요. 사각사각 연필 소리와 함께 작은 순록이 생생하게 나타나요.|엉킨 털을 빗고 거품을 헹군 뒤 보송보송 말려요. 좋아하는 리듬으로 쓰다듬으면 고양이가 골골거려요.|단짝은 내 취향을 얼마나 잘 알까요?|테마를 고르고 여섯 번의 선택으로 코디를 완성하세요. 친구에게 퀴즈를 보내고 서로의 코디를 비교해요.|크리스마스|해변|궁전|퀴즈 만들기|닫기|이전|다음",
+    ru: "Наши игры|Написать|Starlane в Google Play|Скачать в|Оставить отзыв|Раскрась сад|Галерея|Страница разработчика|Бархатное платье или уютный свитер? Собери наряд для пляжной вечеринки или модного поединка.|Обведи контур и раскрась рисунок. Под тихий шелест карандаша оживает маленький оленёнок.|Расчеши шёрстку, смой пену и высуши её. Найди любимый ритм поглаживаний и послушай, как мурлычет котик.|Как хорошо тебя знает подруга?|Выбери тему и собери образ за шесть шагов. Отправь тест подруге и сравните ваши наряды.|Рождество|Пляж|Дворец|Создать тест|Закрыть|Назад|Вперёд",
+    vi: "Trò chơi|Gửi email|Starlane trên Google Play|Tải trên|Gửi góp ý|Tô màu vườn hoa|Xem ảnh|Trang nhà phát triển|Váy nhung hay áo len ấm áp? Chọn từng món để dự tiệc biển hay so tài phối đồ.|Vẽ theo nét đứt rồi tô màu. Lắng nghe tiếng bút chì khi chú tuần lộc nhỏ dần hiện ra.|Chải lông rối, xả bọt rồi sấy bông xù. Vuốt ve đúng nhịp để nghe mèo con kêu gừ gừ.|Bạn thân hiểu bạn đến đâu?|Chọn chủ đề và phối đồ qua sáu lựa chọn. Gửi câu đố cho bạn thân để so sánh hai bộ đồ.|Giáng sinh|Bãi biển|Cung điện|Tạo câu đố|Đóng|Trước|Sau",
+    th: "เกมของเรา|ส่งอีเมล|Starlane บน Google Play|ดาวน์โหลดที่|ส่งความคิดเห็น|ระบายสีสวน|ดูรูปภาพ|หน้านักพัฒนา|ชุดกำมะหยี่หรือเสื้อไหมพรมดีนะ เลือกทีละชิ้นเพื่อไปปาร์ตี้ริมทะเลหรือประชันแฟชั่น|ลากตามเส้นประแล้วระบายสี ฟังเสียงดินสอเบา ๆ ขณะที่กวางเรนเดียร์น้อยค่อย ๆ มีชีวิตขึ้นมา|แปรงขนที่พันกัน ล้างฟองและเป่าให้ขนฟู ลูบให้ถูกจังหวะแล้วฟังเสียงครางเบา ๆ ของน้องแมว|เพื่อนซี้รู้ใจคุณแค่ไหน|เลือกธีมแล้วแต่งตัวด้วยหกตัวเลือก ส่งคำท้าให้เพื่อนแล้วมาเทียบชุดกัน|คริสต์มาส|ชายหาด|วัง|สร้างคำท้า|ปิด|ก่อนหน้า|ถัดไป",
+  };
+  const names = 'games email dev get feedback colorDemo catDemo profile left color cat question challenge christmas beach palace start close prev next'.split(' ');
+  const values = games[code].split('|');
+  const copy = Object.fromEntries(names.map((name,i) => [name,values[i]]));
+  document.querySelectorAll('[data-copy]').forEach(el => el.textContent = copy[el.dataset.copy]);
+  set('.welcome h1',h[32]);
+  set('.about p',h[24]);
+  set('.tiny-pill',copy.colorDemo);
+  set('.palette-row p',h[7]);
+  set('footer .discord span','Discord');
+  document.querySelectorAll('.modal-head button').forEach(b => b.setAttribute('aria-label',copy.close));
+  label('.controls button',copy.prev);
+  label('.controls button:last-child',copy.next);
+  document.title = 'Starlane — ' + copy.games;
   document.querySelector('meta[name="description"]').content = h[24];
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = h[24];
-  set('.hero-welcome .eyebrow', 'STARLANE');
-  set('#play .eyebrow', '01 / ' + play);
-  set('#studio .eyebrow', '02 / ' + studio);
-  set('#contact .eyebrow', '03 / ' + contact);
-  set('.studio-sign small', h[32]);
-  set('.ribbon div', [h[16], h[18], h[20], h[16], h[18]].join(' ✳ '));
   set('#garden-title', h[7]);
   label('.palettes', h[8]);
   document.querySelectorAll('[data-palette]').forEach((button, index) => {
@@ -237,6 +244,4 @@ const starlaneLocales = {
   const status = document.querySelector('#palette-status');
   status.dataset.suffix = h[13];
   status.textContent = h[9] + ' · ' + h[13];
-  document.querySelector('.hero-landscape').alt = '';
-  document.querySelector('.contact-mascot').alt = '';
 })();

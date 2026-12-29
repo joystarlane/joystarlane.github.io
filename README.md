@@ -8,7 +8,7 @@ Static website. No build step or package installation is needed.
 - Contact: yueqixingtu@gmail.com
 - Copyright: Starlane
 
-Keep `assets/`, `style.css`, `app.js`, and `favicon.svg` alongside the HTML files. Serve from the root of joystarlane.github.io. Cloudflare Web Analytics is enabled only on that host. Fonts are local system fonts.
+Keep `assets/`, `style.css`, `home.css`, `locales.js`, `analytics.js`, `app.js`, and `favicon.svg` alongside the HTML files. Serve from the root of joystarlane.github.io. Cloudflare Web Analytics is enabled only on that host. The homepage serves local Nunito and Fraunces font files with licenses under `assets/fonts/`. Game icons, featured graphics and screenshots come from Starlane’s Google Play listings. The preview outfits use the Bestie model and the six pairs in quiz.js.
 
 Preview: run `python3 -m http.server 8765` in this directory and open http://localhost:8765/.
 
@@ -20,7 +20,7 @@ Terms URL: https://joystarlane.github.io/terms.html
 
 Keep the terms consistent with the actual game features, purchase descriptions and store policies. Publishing the page does not implement in-game notice or acceptance.
 
-The language menu follows the game's 12 supported languages. Use `?lang=ja`, for example, to share a localized page; `?lang=en` opens the full English text. The homepage and controls are localized, and the privacy and terms pages offer localized reading guides alongside their complete English originals. The browser's language is used when no explicit language is selected. Language preferences are not written to storage.
+The language menu follows the game's 12 supported languages. Use `?lang=ja`, for example, to share a localized page; `?lang=en` opens the full English text. The homepage and controls are localized, and the privacy and terms pages offer localized reading guides alongside their complete English originals. The home page defaults to English. The quiz and policy pages follow the browser unless a language is specified. Language preferences are not written to storage.
 
 ## Bestie Style Quiz
 
