@@ -11,8 +11,7 @@
     [10151, 10154, 10079, 10153]
   ].map(Object.freeze));
 
-  // Game links also include princess, seaside and Christmas rounds. Their IDs
-  // are never drawn by the website's creator. Keep v1 links independent of themes.
+  // Keep legacy event IDs readable independently of the featured outfits.
   const eventItems = [
     [10162,10163,10164,10165,10166,10167,10168,10169,10170,10171,10172,10173,11162,11163,11164,11165,11166,11167,11168,11169,11170,11171,11172,11173,11301,11302,11303,11304,11305,11306,11307,11308,11309,11310,11311,11312],
     [10174,10175,10176,10177,10178,10179,10180,10181,10182,10183,10184,10185,11174,11175,11176,11177,11178,11179,11180,11181,11182,11183,11184,11185,11313,11314,11315,11316,11317,11318,11319,11320,11321,11322,11323,11324],
@@ -125,7 +124,18 @@
     ]
   ];
 
+  // The six pairs reproduce the featured looks from left to right. Web themes
+  // 11–13 use source 1. Unity's existing 1002–1004 links keep source 0.
+  const featured = [
+    [[10165,10171],[10177,10183],[10201,10207],[10139,10145],[10189,10195],[10153,10159]],
+    [[11168,11169],[11180,11181],[11204,11205],[11142,11143],[11192,11193],[11156,11157]],
+    [[11301,11309],[11313,11321],[11325,11333],[11337,11345],[11349,11357],[11361,11369]]
+  ];
   function make(theme = 1 + Math.floor(Math.random() * themes.length)) {
+    if (Number.isInteger(theme) && theme > themes.length && theme <= themes.length + featured.length) {
+      const pairs = featured[theme - themes.length - 1].map(pair => pair.slice());
+      return {source:1,theme,pairs,answers:[]};
+    }
     if (!Number.isInteger(theme) || theme < 1 || theme > themes.length) {
       throw new RangeError('Invalid creator theme');
     }

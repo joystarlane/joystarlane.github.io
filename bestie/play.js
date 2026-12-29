@@ -10,8 +10,10 @@
   let lang = [new URLSearchParams(location.search).get('lang'),
     ...(navigator.languages || [navigator.language]).map(code => code.toLowerCase().split('-')[0])
   ].find(hasLanguage) || 'en';
-  // Index 0 is the tutorial, 1–10 are web creator themes, 11–13 are game events.
-  const creatorThemeCount = 10;
+  // Index 0 is the tutorial, 1–10 are everyday themes, 11–13 are featured events.
+  const creatorThemeCount = 13;
+  const featuredTheme = {palace:11,beach:12,christmas:13};
+  const instagram = location.pathname.startsWith('/ig/');
   const gameEvents = new Map([[1002, 11], [1003, 12], [1004, 13]]);
   const scenes = ['Park','Date','School','Shopping','Cafe','Picnic','Sports','Birthday','Concert','Office','Banquet',
     'Princess','Seaside','Christmas'];
@@ -111,7 +113,9 @@
   function load() {
     const params = new URLSearchParams(location.hash.slice(1));
     guessing = !!location.hash || /\/(game|play|result)\//.test(location.pathname);
-    round = guessing ? (params.getAll('q').length === 1 && quiz.decode(params.get('q'))) : quiz.make();
+    const requested = new URLSearchParams(location.search).get('event');
+    const theme = Object.hasOwn(featuredTheme, requested) ? featuredTheme[requested] : instagram ? 13 : undefined;
+    round = guessing ? (params.getAll('q').length === 1 && quiz.decode(params.get('q'))) : quiz.make(theme);
     choices = [];
     render();
   }
@@ -121,7 +125,9 @@
     // Give a returning player a different occasion without an extra start screen.
     guessing = false;
     choices = [];
-    if (previous >= 1 && previous <= creatorThemeCount) {
+    if (instagram && previous >= 11 && previous <= 13) {
+      round = quiz.make(previous === 11 ? 13 : previous - 1);
+    } else if (previous >= 1 && previous <= creatorThemeCount) {
       const next = 1 + Math.floor(Math.random() * (creatorThemeCount - 1));
       round = quiz.make(next >= previous ? next + 1 : next);
     } else round = quiz.make();
@@ -213,8 +219,10 @@
       const view = epoch;
       const select = el('select');
       select.setAttribute('aria-label',t.switchTheme);
-      t.themes.slice(1, creatorThemeCount + 1).forEach((name,i) => {
-        select.add(new Option(name, i + 1, false, round.theme === i + 1));
+      const ids = Array.from({length:creatorThemeCount}, (_,i) => i + 1);
+      if (instagram) ids.reverse();
+      ids.forEach(id => {
+        select.add(new Option(t.themes[id], id, false, round.theme === id));
       });
       select.onchange = () => {
         const id = Number(select.value);

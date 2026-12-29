@@ -31,3 +31,7 @@ Keep version 1 of the 30-byte challenge readable. Do not expire a code, renumber
 The fixed pose uses original game layers. Keep the top, bottom, hair, shoes, face and accessory in their original draw order. New items need both an icon and an entry in the model manifest. Keep model and card assets available before enabling new IDs in the app. Only resources for the current quiz are fetched.
 
 For a quick check, load `/bestie/game/#q=AQEAA-koBSgGKAkoCigLKAwoAygEKA0oDigHKAgq` and alternate left and right starting on the left. The result should show six matches and identical outfits. Replay it and change one pick. Both the accessory and outfit must follow the chosen item, including overlaps.
+
+The Instagram entry at /ig/ uses the same creator with Christmas as the initial theme. Add ?event=christmas, ?event=beach or ?event=palace for each carousel image. These same parameters work at /bestie/. Keep /ig/index.html in sync with the Bestie pages, except for its noindex tag and campaign parameters. Cloudflare counts visits by path, including repeat views. No install or share count can be inferred from visits.
+
+Web themes 11–13 use the two featured outfits per event, mapped to the existing localized strings and backgrounds. Original source 0 game links with theme 1002–1004 and existing source 1 friend links still use the v1 format.
