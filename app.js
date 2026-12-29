@@ -65,13 +65,29 @@ swatches.forEach(b => b.addEventListener('click', () => choosePalette(b,true)));
 choosePalette(swatches[0],false);
 
 let game, slide;
+const thumbs = gallery.querySelector('.thumbs');
 const total = 5;
+function buildThumbs() {
+  thumbs.replaceChildren();
+  for (let i=0;i<total;i++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const image = new Image();
+    image.alt = gallery.querySelector('h2').textContent + ' · ' + (i+1);
+    image.src = 'assets/games/' + game.id + '-' + i + '.webp';
+    button.append(image);
+    button.onclick = () => showSlide(i);
+    thumbs.append(button);
+  }
+}
 const viewport = gallery.querySelector('.slides');
 function showSlide(index) {
   slide = (index + total) % total;
-  const image = new Image();
-  image.src = 'assets/games/' + game.id + '-' + slide + '.webp';
-  image.alt = game.querySelector('h2').firstChild.textContent + ' · ' + (slide+1);
+  const image = thumbs.children[slide].firstChild.cloneNode();
+  for (const [i,button] of [...thumbs.children].entries()) {
+    button.setAttribute('aria-pressed',String(i===slide));
+  }
+  viewport.style.setProperty('--image', 'url("' + image.src + '")');
   viewport.replaceChildren(image);
   gallery.querySelector('output').textContent = (slide+1) + ' / ' + total;
 }
@@ -83,6 +99,7 @@ document.querySelectorAll('[data-open]').forEach(trigger => trigger.addEventList
   game = trigger.closest('article');
   gallery.querySelector('h2').textContent = game.querySelector('h2').firstChild.textContent;
   gallery.querySelector('a').href = game.querySelector('.download').href;
+  buildThumbs();
   showSlide(trigger.classList.contains('art') ? 0 : 1);
   gallery.showModal();
 }));
@@ -132,6 +149,7 @@ themes.forEach(button => button.addEventListener('click',async () => {
   try {
     await Promise.all(images.map(img => img.decode()));
     if (token !== selection) return;
+    runway.style.removeProperty('background');
     runway.replaceChildren(...images);
     themes.forEach(b => b.setAttribute('aria-pressed',String(button === b)));
     quizLink(theme);
@@ -139,7 +157,9 @@ themes.forEach(button => button.addEventListener('click',async () => {
     // The quiz still works independently of its homepage preview.
     if (token === selection) {
       quizLink(theme);
-      location.assign(start.href);
+      themes.forEach(b => b.setAttribute('aria-pressed',String(button === b)));
+      runway.replaceChildren();
+      runway.style.background = 'center / cover url(assets/games/' + theme + '.webp)';
     }
   } finally {
     if (token === selection) runway.removeAttribute('aria-busy');

@@ -11,14 +11,15 @@
 <meta property="og:image" content="https://joystarlane.github.io/assets/starlane-world.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css?v=games1">
-<link rel="stylesheet" href="home.css?v=games1">
+<link rel="stylesheet" href="home.css?v=games2">
 <script src="locales.js?v=games1" defer></script>
-<script src="app.js?v=games1" defer></script>
+<script src="app.js?v=games2" defer></script>
 <script src="analytics.js" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6.5" r="1.25" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18a9 9 0 1 1 5 3l-7 1zM8 10h8m-8 4h5"/></symbol>
@@ -50,7 +51,9 @@
     <h2 id="games-heading"><span aria-hidden="true">✦</span> <span data-copy="games">Our games</span></h2>
     <span id="photo-label" class="sr-only" data-copy="catDemo">View gallery</span>
     <nav class="jump" aria-labelledby="games-heading">
-      <a href="#left"><img src="assets/games/left.webp" alt="" width="34" height="34">Left or Right</a><a href="#color"><img src="assets/games/color.webp" alt="" width="34" height="34">Color Land</a><a href="#cat"><img src="assets/games/cat.webp" alt="" width="34" height="34">Pet a AI Cat</a>
+      <a href="https://play.google.com/store/apps/details?id=com.starlane.dreamdressup" target="_blank" rel="noopener noreferrer" aria-label="Left or Right · Google Play"><img src="assets/games/left.webp" alt="" width="34" height="34"><span>Left or Right</span><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></a>
+      <a href="https://play.google.com/store/apps/details?id=com.starlane.colorhills" target="_blank" rel="noopener noreferrer" aria-label="Color Land · Google Play"><img src="assets/games/color.webp" alt="" width="34" height="34"><span>Color Land</span><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></a>
+      <a href="https://play.google.com/store/apps/details?id=com.starlane.petacat" target="_blank" rel="noopener noreferrer" aria-label="Pet a AI Cat · Google Play"><img src="assets/games/cat.webp" alt="" width="34" height="34"><span>Pet a AI Cat</span><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></a>
     </nav>
   </div>
   <div class="cards">
@@ -158,8 +161,9 @@
 <dialog id="gallery" aria-labelledby="gallery-heading">
   <div class="modal-head"><h2 id="gallery-heading"></h2><form method="dialog"><button aria-label="Close">×</button></form></div>
   <div class="slides"><img alt=""></div>
+  <div class="thumbs" role="group" aria-labelledby="gallery-heading"></div>
   <div class="controls"><button aria-label="Previous">←</button><output aria-live="polite"></output><button aria-label="Next">→</button></div>
-  <a class="modal-link" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+  <a class="modal-link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-google"/></svg>Google Play ↗</a>
 </dialog>
 </body>
 </html>
