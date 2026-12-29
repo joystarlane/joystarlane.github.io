@@ -55,7 +55,8 @@ const starlaneLocales = {
   const code = supported(requested) ? requested : document.body.classList.contains('home') ? 'en' : browser || 'en';
   const locale = starlaneLocales[code];
   const [language, home, play, studio, contact, privacy, terms, skip, top, full, guide] = locale[1].split('|');
-  const page = /(?:privacy|terms)\.html$/.exec(url.pathname)?.[0];
+  const policy = /\/(privacy|terms)(?:\.html)?\/?$/.exec(url.pathname);
+  const page = policy && policy[1] + '.html';
   document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code === 'pt' ? 'pt-BR' : code;
   const set = (selector, value) => {
     const element = document.querySelector(selector);

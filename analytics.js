@@ -1,5 +1,5 @@
 // Only on our public site. Keep local previews out of visitor counts.
-if (location.hostname === 'joystarlane.github.io') {
+if (['joystarlane.github.io', 'joystarlane.com', 'www.joystarlane.com'].includes(location.hostname)) {
   const beacon = document.createElement('script');
   beacon.type = 'module';
   beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
