@@ -85,6 +85,12 @@ const starlaneLocales = {
     next.searchParams.set('lang', code);
     link.href = next.href;
   });
+  const bestie = document.querySelector('.bestie-link');
+  if (bestie) {
+    const titles = {"en":"Bestie Style Quiz","zh":"闺蜜默契测试","es":"Test de amistad y estilo","pt":"Teste de sintonia","fr":"Quiz de style entre amies","de":"Style-Quiz für Besties","id":"Kuis Gaya Sahabat","ja":"親友とのシンクロ度テスト","ko":"단짝 취향 테스트","ru":"Тест для лучших подруг","vi":"Thử độ ăn ý với bạn thân","th":"ทดสอบใจเพื่อนซี้"};
+    bestie.href = 'bestie/?lang=' + code;
+    set('.bestie-link strong', titles[code] || titles.en);
+  }
   if (code === 'en') return;
   set('.skip', skip);
   set('.nav nav a[href*="index.html"]', home);
@@ -119,6 +125,55 @@ const starlaneLocales = {
     const article = document.querySelector('.privacy-article');
     article.replaceChildren();
     const sections = locale[isPrivacy ? 3 : 4].split('|');
+    if (isPrivacy) {
+      const quizPrivacy = {
+        "zh": [
+          "网页小游戏",
+          "本网站通过 Cloudflare Web Analytics 统计页面访问量和性能。默契测试在浏览器内运行，链接中包含穿搭选项和答案，收到链接的人可查看或转发。我们不读取通讯录。"
+        ],
+        "es": [
+          "Juego en la web",
+          "Usamos Cloudflare Web Analytics para medir las visitas y el rendimiento. El test se ejecuta en tu navegador. Quien tenga el enlace podrá ver y compartir las opciones y respuestas. No leemos tus contactos."
+        ],
+        "pt": [
+          "Jogo no site",
+          "Usamos o Cloudflare Web Analytics para medir visitas e desempenho. O teste roda no navegador. Quem recebe o link pode ver e repassar as opções e respostas. Não acessamos seus contatos."
+        ],
+        "fr": [
+          "Jeu sur le site",
+          "Cloudflare Web Analytics mesure les visites et les performances du site. Le quiz se joue dans le navigateur. Le lien contient les choix et les réponses, que ses destinataires peuvent voir et partager. Nous ne lisons pas tes contacts."
+        ],
+        "de": [
+          "Spiel im Browser",
+          "Cloudflare Web Analytics misst Seitenaufrufe und Ladezeiten. Das Quiz läuft im Browser. Wer den Link hat, kann die Auswahl und Antworten lesen und weiterleiten. Wir greifen nicht auf deine Kontakte zu."
+        ],
+        "id": [
+          "Gim di situs web",
+          "Cloudflare Web Analytics mengukur kunjungan dan performa situs. Kuis berjalan di browser. Penerima tautan bisa melihat dan meneruskan pilihan serta jawabannya. Kami tidak mengakses kontakmu."
+        ],
+        "ja": [
+          "ブラウザゲーム",
+          "サイトの閲覧数と表示速度の測定に Cloudflare Web Analytics を使用します。クイズはブラウザで動作します。リンクには選択肢と答えが含まれ、受け取った人は閲覧・転送できます。連絡先は読み取りません。"
+        ],
+        "ko": [
+          "웹 게임",
+          "Cloudflare Web Analytics로 방문 수와 사이트 성능을 측정합니다. 퀴즈는 브라우저에서 실행됩니다. 링크를 받은 사람은 선택지와 정답을 보고 전달할 수 있습니다. 연락처는 읽지 않습니다."
+        ],
+        "ru": [
+          "Игра на сайте",
+          "Для оценки посещаемости и скорости сайта мы используем Cloudflare Web Analytics. Тест проходит в браузере. Получатель ссылки может увидеть и переслать варианты и ответы. Мы не читаем ваши контакты."
+        ],
+        "vi": [
+          "Trò chơi trên web",
+          "Chúng tôi dùng Cloudflare Web Analytics để đo lượt truy cập và hiệu suất trang. Trò chơi chạy trên trình duyệt. Người nhận liên kết có thể xem và chuyển tiếp các lựa chọn và đáp án. Chúng tôi không đọc danh bạ."
+        ],
+        "th": [
+          "เกมบนเว็บไซต์",
+          "เราใช้ Cloudflare Web Analytics เพื่อวัดจำนวนการเข้าชมและประสิทธิภาพเว็บไซต์ เกมทำงานในเบราว์เซอร์ ผู้ที่ได้รับลิงก์สามารถดูและส่งต่อตัวเลือกและคำตอบได้ เราไม่เข้าถึงรายชื่อผู้ติดต่อของคุณ"
+        ]
+      };
+      if (quizPrivacy[code]) sections.push(...quizPrivacy[code]);
+    }
     for (let i = 0; i < sections.length; i += 2) {
       const section = document.createElement('section');
       section.id = 'guide-' + (i / 2 + 1);

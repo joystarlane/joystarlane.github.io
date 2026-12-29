@@ -1,0 +1,61 @@
+/* The original dressing-room curtain is a single right-hand panel.
+   Both wings hinge at the same point above the middle of the viewport. */
+.bestie-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  contain: strict;
+  overflow: hidden;
+  touch-action: none;
+}
+.bestie-reveal.is-opening { pointer-events: none; }
+.bestie-wing {
+  --side: 1;
+  position: absolute;
+  top: -5%;
+  left: 50%;
+  width: 80%;
+  height: 110%;
+  transform-origin: top left;
+  /* The lower gradient covers the join even while the image is downloading. */
+  background:
+    url('/bestie/reveal/curtain.webp') center / 100% 100% no-repeat,
+    linear-gradient(90deg, transparent 15%, #ebf5ff 17%, #c3d7ef 36%, #eff7ff 62%, #b8d1ed);
+  animation: bestie-draw .43s cubic-bezier(.2,.58,.29,1) both;
+}
+.bestie-wing.bestie-left { --side: -1; }
+.bestie-reveal.is-opening .bestie-wing {
+  animation: bestie-part .64s .055s cubic-bezier(.64,.01,.36,1) both;
+}
+@keyframes bestie-draw {
+  from { transform: scaleX(var(--side)) translateX(68%) rotate(0); }
+  65%  { transform: scaleX(var(--side)) translateX(-15%) rotate(2deg); }
+  to   { transform: scaleX(var(--side)) translateX(-26%) rotate(-.35deg); }
+}
+@keyframes bestie-part {
+  from { transform: scaleX(var(--side)) translateX(-26%) rotate(-.35deg); }
+  22%  { transform: scaleX(var(--side)) translateX(-22%) rotate(-1.8deg); }
+  to   { transform: scaleX(var(--side)) translateX(68%) rotate(0); }
+}
+.bestie-reveal i {
+  position: absolute;
+  left: 50%;
+  width: clamp(21px, 8vmin, 58px);
+  aspect-ratio: 1;
+  background: url('/bestie/reveal/glint.png') center / contain no-repeat;
+  opacity: 0;
+}
+.bestie-reveal i:nth-child(3n) {
+  background-image: url('/bestie/reveal/star.png');
+  width: clamp(15px, 5vmin, 40px);
+}
+.bestie-reveal.is-opening i { animation: bestie-glint .73s var(--delay) ease-out both; }
+@keyframes bestie-glint {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(-22deg); }
+  23%  { opacity: 1; }
+  43%  { opacity: 1; transform: translate(calc(var(--dx) * .51), var(--dy)) scale(1.05) rotate(8deg); }
+  to   { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 9vh)) scale(.25) rotate(39deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bestie-reveal { display: none; }
+}

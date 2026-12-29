@@ -8,7 +8,7 @@ Static website. No build step or package installation is needed.
 - Contact: yueqixingtu@gmail.com
 - Copyright: Starlane
 
-Keep `assets/`, `style.css`, `app.js`, and `favicon.svg` alongside the HTML files. All asset paths are relative and work on GitHub Pages. Fonts are local system fonts; no external font requests or analytics scripts are included.
+Keep `assets/`, `style.css`, `app.js`, and `favicon.svg` alongside the HTML files. Serve from the root of joystarlane.github.io. Cloudflare Web Analytics is enabled only on that host. Fonts are local system fonts.
 
 Preview: run `python3 -m http.server 8765` in this directory and open http://localhost:8765/.
 
@@ -21,3 +21,13 @@ Terms URL: https://joystarlane.github.io/terms.html
 Keep the terms consistent with the actual game features, purchase descriptions and store policies. Publishing the page does not implement in-game notice or acceptance.
 
 The language menu follows the game's 12 supported languages. Use `?lang=ja`, for example, to share a localized page; `?lang=en` opens the full English text. The homepage and controls are localized, and the privacy and terms pages offer localized reading guides alongside their complete English originals. The browser's language is used when no explicit language is selected. Language preferences are not written to storage.
+
+## Bestie Style Quiz
+
+Open `/bestie/` to create a quiz. The game sends `/bestie/game/#q=…`, browser creators send `/bestie/play/#q=…` and score messages link to `/bestie/result/#q=…`. These entry pages use the same scripts. Keep the four HTML files in sync. Cloudflare page visits by path give an estimate of visits through each kind of link. They do not count shares or installs.
+
+Keep version 1 of the 30-byte challenge readable. Do not expire a code, renumber an item or remove its art when refreshing the selection pool. The URL fragment contains no player identifier. Anyone with the link can read its choices. No account, server-side storage, rewards or automatic replies are involved.
+
+The fixed pose uses original game layers. Keep the top, bottom, hair, shoes, face and accessory in their original draw order. New items need both an icon and an entry in the model manifest. Keep model and card assets available before enabling new IDs in the app. Only resources for the current quiz are fetched.
+
+For a quick check, load `/bestie/game/#q=AQEAA-koBSgGKAkoCigLKAwoAygEKA0oDigHKAgq` and alternate left and right starting on the left. The result should show six matches and identical outfits. Replay it and change one pick. Both the accessory and outfit must follow the chosen item, including overlaps.

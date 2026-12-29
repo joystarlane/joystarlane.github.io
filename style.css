@@ -53,3 +53,14 @@ footer .legal-identity small{color:#efd5e2}
   .legal-address{font-size:14px}
   footer .legal-identity{margin-top:0;padding-bottom:24px}
 }
+
+/* Quick game in the playground */
+.bestie-link{display:flex;align-items:center;gap:clamp(12px,3vw,30px);padding:clamp(14px,3vw,28px);margin:0 0 30px;background:linear-gradient(110deg,#ffe2ec,#f3eaff 68%,#e0f5ff);border:1px solid #edd0e0;border-radius:28px;color:#73234e;text-decoration:none}
+.bestie-link img{width:clamp(40px,8vw,82px);aspect-ratio:1;object-fit:contain;background:#fffafc;border:3px solid #fff;box-shadow:0 3px 9px #78245618;border-radius:24%;transform:rotate(-8deg);padding:4px}
+.bestie-link img+img{margin-left:-10px;transform:rotate(10deg)}
+.bestie-link>span:first-child{display:flex;flex:none}
+.bestie-link strong,.bestie-link small{display:block;line-height:1.25}
+.bestie-link strong{font-size:clamp(18px,3vw,34px);text-wrap:balance}
+.bestie-link small{font-size:12px;font-weight:bold;letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px}
+.bestie-link b{margin-left:auto;flex:none;width:clamp(36px,6vw,56px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#802750;color:#fff;font-size:24px}
+.bestie-link:hover b{background:#b64174}
