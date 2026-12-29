@@ -59,7 +59,10 @@ window.bestieStrings = {
       "Birthday",
       "Concert",
       "Work",
-      "Dinner Party"
+      "Dinner Party",
+      "PRINCESS PARTY",
+      "SEASIDE",
+      "CHRISTMAS EVENT"
     ],
     "switchTheme": "Switch theme",
     "themeLabel": "Theme",
@@ -76,7 +79,10 @@ window.bestieStrings = {
       "Before I blow out the candles, make 6 guesses! 🎂 What did I pick for my birthday party?",
       "The concert camera lands on me. 🎤 What am I wearing on the big screen? Guess all 6!",
       "Five minutes till I leave for work. ⏰ You know my closet. Can you guess today's look?",
-      "Think you'd spot me at the dinner party? ✨ Guess my outfit and send me your score!"
+      "Think you'd spot me at the dinner party? ✨ Guess my outfit and send me your score!",
+      "I got an invite to the princess party 👑 Can you guess all 6 picks before midnight?",
+      "Beach day! 🌊 You know I packed half my closet. Can you guess the 6 things I picked?",
+      "Christmas outfit reveal 🎄 Do you know my style better than Santa? Guess all 6 and send your score!"
     ]
   },
   "zh": {
@@ -139,7 +145,10 @@ window.bestieStrings = {
       "生日派对",
       "演唱会",
       "上班",
-      "晚宴"
+      "晚宴",
+      "公主派对",
+      "海滨浴场",
+      "圣诞活动"
     ],
     "switchTheme": "换主题",
     "themeLabel": "主题",
@@ -156,7 +165,10 @@ window.bestieStrings = {
       "吹蜡烛之前先考考你 🎂 我的生日派对穿搭，6 件里你能猜对几件？",
       "要是演唱会大屏突然拍到我，你猜我会穿哪套出镜？🎤 来试试，猜完晒分！",
       "再过 5 分钟就要出门上班了！⏰ 猜猜我今天这身，看看你有多懂我～",
-      "今晚的晚宴，你能从人群里一眼认出我吗？✨ 先猜猜我的 6 件搭配！"
+      "今晚的晚宴，你能从人群里一眼认出我吗？✨ 先猜猜我的 6 件搭配！",
+      "公主派对的请柬到了👑 你这么懂我，能在十二点前猜中我选的 6 件吗？",
+      "去海滨浴场玩，差点把整个衣柜都搬上了🌊 猜猜我最后选了哪 6 件？",
+      "圣诞穿搭大揭晓🎄 你和圣诞老人谁更懂我？猜完 6 题来晒分！"
     ]
   },
   "es": {
@@ -219,7 +231,10 @@ window.bestieStrings = {
       "Cumpleaños",
       "Concierto",
       "Trabajo",
-      "Cena"
+      "Cena",
+      "FIESTA REAL",
+      "PLAYA",
+      "EVENTO NAVIDEÑO"
     ],
     "switchTheme": "Cambiar tema",
     "themeLabel": "Tema",
@@ -236,7 +251,10 @@ window.bestieStrings = {
       "Ya elegí el look de mi fiesta de cumpleaños. ¡A ver si aciertas 6 de 6! 🎂",
       "Te sabes todas las canciones. ¿Y mi look para el concierto? ¡Intenta adivinarlo! 🎤",
       "¿Con qué look llegaría yo a la oficina un lunes? A ver cuántas aciertas 💼",
-      "Esta noche hay cena de gala. ¿Adivinas mi look de pies a cabeza? ✨"
+      "Esta noche hay cena de gala. ¿Adivinas mi look de pies a cabeza? ✨",
+      "¡Me invitaron a una fiesta real! 👑 ¿Adivinas mis 6 elecciones antes de medianoche?",
+      "¡Día de playa! 🌊 Me llevé medio armario. ¿Adivinas qué 6 cosas elegí al final?",
+      "¿Conoces mi estilo mejor que Papá Noel? 🎄 Adivina mi look navideño y mándame tu puntuación."
     ]
   },
   "pt": {
@@ -299,7 +317,10 @@ window.bestieStrings = {
       "Aniversário",
       "Show",
       "Trabalho",
-      "Jantar"
+      "Jantar",
+      "FESTA REAL",
+      "PRAIA",
+      "EVENTO DE NATAL"
     ],
     "switchTheme": "Trocar tema",
     "themeLabel": "Tema",
@@ -316,7 +337,10 @@ window.bestieStrings = {
       "Já escolhi o look da minha festa de aniversário. Adivinha qual é e me manda o placar! 🎂",
       "Sabe o refrão de cor? Então tenta adivinhar o look que eu escolhi pro show 🎤",
       "Segunda de manhã no escritório. Adivinha o que eu escolhi pra trabalhar hoje 💼",
-      "Fui de quê no jantar de gala? Quero ver se você acerta dos pés à cabeça ✨"
+      "Fui de quê no jantar de gala? Quero ver se você acerta dos pés à cabeça ✨",
+      "Chegou meu convite pra festa real 👑 Adivinha minhas 6 escolhas antes da meia-noite?",
+      "Levei metade do guarda-roupa pra praia 🌊 Adivinha quais 6 peças eu escolhi no fim!",
+      "Quem conhece mais meu estilo, você ou o Papai Noel? 🎄 Adivinha meu look de Natal e manda o placar!"
     ]
   },
   "fr": {
@@ -379,7 +403,10 @@ window.bestieStrings = {
       "Anniversaire",
       "Concert",
       "Travail",
-      "Soirée"
+      "Soirée",
+      "FÊTE ROYALE",
+      "PLAGE",
+      "ÉVÉNEMENT DE NOËL"
     ],
     "switchTheme": "Changer de thème",
     "themeLabel": "Thème",
@@ -396,7 +423,10 @@ window.bestieStrings = {
       "Pour ma fête d’anniversaire, je veux un cadeau spécial… Devine ma tenue ! 🎂",
       "Tu connais les paroles par cœur. Et mon look pour le concert, tu le devines ? 🎤",
       "Lundi matin au bureau… Tu devines ce que j’ai mis pour aller travailler ? 💼",
-      "Ce soir, dîner de gala ! Tu devines mon look de la tête aux pieds ? ✨"
+      "Ce soir, dîner de gala ! Tu devines mon look de la tête aux pieds ? ✨",
+      "Je suis invitée à la fête royale 👑 Tu devines mes 6 choix avant minuit ?",
+      "J’ai emporté la moitié de mon placard à la plage 🌊 Tu devines mes 6 choix ?",
+      "Tu connais mieux mes goûts que le père Noël ? 🎄 Devine ma tenue de Noël et envoie ton score !"
     ]
   },
   "de": {
@@ -459,7 +489,10 @@ window.bestieStrings = {
       "Geburtstag",
       "Konzert",
       "Arbeit",
-      "Abendessen"
+      "Abendessen",
+      "PRINZESSINNENPARTY",
+      "STRAND",
+      "WEIHNACHTSEVENT"
     ],
     "switchTheme": "Thema wechseln",
     "themeLabel": "Thema",
@@ -476,7 +509,10 @@ window.bestieStrings = {
       "Mein Outfit für die Geburtstagsparty steht. Wie viele der 6 Teile errätst du? 🎂",
       "Den Songtext kennst du auswendig. Errätst du auch meinen Konzertlook? 🎤",
       "Montagmorgen im Büro. Was hab ich wohl für die Arbeit angezogen? Rate mal! 💼",
-      "Heute geht’s zum Galadinner. Errätst du meinen Look von Kopf bis Fuß? ✨"
+      "Heute geht’s zum Galadinner. Errätst du meinen Look von Kopf bis Fuß? ✨",
+      "Ich bin zur Prinzessinnenparty eingeladen 👑 Errätst du vor Mitternacht alle 6 Teile?",
+      "Für den Strand hab ich den halben Schrank eingepackt 🌊 Welche 6 Teile hab ich gewählt?",
+      "Kennst du mich besser als der Weihnachtsmann? 🎄 Errätst du mein Weihnachtsoutfit?"
     ]
   },
   "id": {
@@ -539,7 +575,10 @@ window.bestieStrings = {
       "Ulang tahun",
       "Konser",
       "Kerja",
-      "Jamuan"
+      "Jamuan",
+      "PESTA PUTRI",
+      "PANTAI",
+      "ACARA NATAL"
     ],
     "switchTheme": "Ganti tema",
     "themeLabel": "Tema",
@@ -556,7 +595,10 @@ window.bestieStrings = {
       "Coba tebak gayaku ke pesta ulang tahun 🎂 Kalau 6/6, jangan-jangan kamu ngintip lemariku!",
       "Tahu warna favoritku belum tentu bisa nebak gayaku ke konser 🎤 Berani coba?",
       "Senin pagi, masih ngantuk tapi harus rapi ke kantor 💼 Tebak bajuku, terus kasih tahu skormu!",
-      "Dapat undangan jamuan makan malam mewah ✨ Kamu bisa nebak aku bakal pakai apa?"
+      "Dapat undangan jamuan makan malam mewah ✨ Kamu bisa nebak aku bakal pakai apa?",
+      "Aku diundang ke pesta putri 👑 Bisa tebak 6 pilihanku sebelum tengah malam?",
+      "Ke pantai aja aku bawa isi setengah lemari 🌊 Tebak 6 barang yang akhirnya kupilih!",
+      "Kamu atau Sinterklas yang lebih tahu gayaku? 🎄 Tebak outfit Natalku, terus pamerin skormu!"
     ]
   },
   "ja": {
@@ -619,7 +661,10 @@ window.bestieStrings = {
       "誕生日",
       "ライブ",
       "仕事",
-      "ディナー"
+      "ディナー",
+      "プリンセスパーティー",
+      "ビーチ",
+      "クリスマスイベント"
     ],
     "switchTheme": "テーマ変更",
     "themeLabel": "テーマ",
@@ -636,7 +681,10 @@ window.bestieStrings = {
       "誕生日パーティーに何着てくと思う？🎂 全問正解したら、私のクローゼットをのぞいたって疑うよ！",
       "ライブ参戦コーデ、推しの色を知ってるだけじゃ当てられないよ🎤 満点いける？",
       "月曜の朝、眠くてもちゃんと見える出勤コーデって？💼 私がどっちを選んだか当ててみて！",
-      "ちょっと豪華なディナーパーティー、私なら何を着る？✨ 6問全部当たったらスクショ見せて！"
+      "ちょっと豪華なディナーパーティー、私なら何を着る？✨ 6問全部当たったらスクショ見せて！",
+      "プリンセスパーティーの招待状が届いたよ👑 夜中の12時までに私が選んだ6つ、全部当てられる？",
+      "ビーチに行くだけなのに荷物が大変なことに🌊 結局私が選んだ6つ、当ててみて！",
+      "サンタさんより私の好みに詳しいのは誰？🎄 クリスマスコーデを当てて、点数教えてね！"
     ]
   },
   "ko": {
@@ -699,7 +747,10 @@ window.bestieStrings = {
       "생일 파티",
       "콘서트",
       "출근",
-      "만찬"
+      "만찬",
+      "공주 파티",
+      "해변",
+      "크리스마스 이벤트"
     ],
     "switchTheme": "테마 변경",
     "themeLabel": "테마",
@@ -716,7 +767,10 @@ window.bestieStrings = {
       "생일 파티에 뭐 입고 가게? 🎂 6개 다 맞히면 내 옷장 몰래 열어 본 걸로 알게!",
       "콘서트 갈 때 내 코디, 최애 컬러만 안다고 다 맞힐 순 없지 🎤 몇 개나 맞히나 보자!",
       "월요일 아침, 졸려도 출근룩은 챙겨야지 💼 내가 고른 6개, 눈 감고도 맞힐 수 있어?",
-      "근사한 저녁 파티에 초대받은 나, 뭘 입고 갈까? ✨ 6문제 풀고 점수 자랑해 줘!"
+      "근사한 저녁 파티에 초대받은 나, 뭘 입고 갈까? ✨ 6문제 풀고 점수 자랑해 줘!",
+      "공주 파티 초대장이 왔어 👑 자정이 되기 전에 내가 고른 6개 다 맞힐 수 있어?",
+      "해변에 간다고 옷장을 통째로 들고 갈 뻔했어 🌊 결국 내가 고른 6개, 맞혀 볼래?",
+      "산타보다 내 취향을 더 잘 안다고? 🎄 그럼 내 크리스마스 코디 맞혀 보고 점수 자랑해 줘!"
     ]
   },
   "ru": {
@@ -779,7 +833,10 @@ window.bestieStrings = {
       "День рождения",
       "Концерт",
       "Работа",
-      "Званый ужин"
+      "Званый ужин",
+      "БАЛ ПРИНЦЕСС",
+      "ПЛЯЖ",
+      "РОЖДЕСТВЕНСКОЕ СОБЫТИЕ"
     ],
     "switchTheme": "Сменить тему",
     "themeLabel": "Тема",
@@ -796,7 +853,10 @@ window.bestieStrings = {
       "Выбрала наряд для вечеринки в честь дня рождения. Угадаешь его с первой попытки? 🎂",
       "Все песни знаешь наизусть? А мой образ для концерта сможешь угадать? 🎤",
       "Утро понедельника. В чём я пришла в офис? Попробуй угадать и пришли мне результат 💼",
-      "Сегодня званый ужин! Угадаешь мой образ от причёски до туфель? ✨"
+      "Сегодня званый ужин! Угадаешь мой образ от причёски до туфель? ✨",
+      "Меня пригласили на бал принцесс 👑 Угадаешь все 6 деталей моего образа до полуночи?",
+      "Собрала на пляж полгардероба 🌊 Угадаешь, какие 6 вещей я в итоге выбрала?",
+      "Знаешь мой вкус лучше Санты? 🎄 Угадай мой рождественский образ и пришли мне счёт!"
     ]
   },
   "vi": {
@@ -859,7 +919,10 @@ window.bestieStrings = {
       "Sinh nhật",
       "Hòa nhạc",
       "Đi làm",
-      "Tiệc tối"
+      "Tiệc tối",
+      "TIỆC CÔNG CHÚA",
+      "BÃI BIỂN",
+      "SỰ KIỆN GIÁNG SINH"
     ],
     "switchTheme": "Đổi chủ đề",
     "themeLabel": "Chủ đề",
@@ -876,7 +939,10 @@ window.bestieStrings = {
       "Đi tiệc sinh nhật tớ sẽ mặc gì? 🎂 Đoán đúng 6/6 thì chắc cậu xem trộm tủ đồ của tớ rồi!",
       "Đi concert, biết màu tớ mê chưa chắc đã đoán đúng đồ tớ mặc đâu 🎤 Thử xem cậu được mấy điểm!",
       "Sáng thứ Hai đi làm, tớ mặc gì để trông thật tỉnh táo? 💼 Đoán thử rồi gửi điểm cho tớ nhé!",
-      "Có thiệp mời dự tiệc tối sang chảnh rồi ✨ Cậu đoán được tớ sẽ diện gì không?"
+      "Có thiệp mời dự tiệc tối sang chảnh rồi ✨ Cậu đoán được tớ sẽ diện gì không?",
+      "Có thiệp mời dự tiệc công chúa rồi 👑 Trước nửa đêm, cậu đoán được cả 6 món tớ chọn không?",
+      "Đi biển mà tớ mang theo nửa tủ đồ 🌊 Đố cậu đoán được 6 món cuối cùng tớ chọn!",
+      "Cậu hay ông già Noel hiểu gu tớ hơn? 🎄 Đoán xem tớ mặc gì dịp Giáng sinh rồi khoe điểm nha!"
     ]
   },
   "th": {
@@ -939,7 +1005,10 @@ window.bestieStrings = {
       "วันเกิด",
       "คอนเสิร์ต",
       "ไปทำงาน",
-      "งานเลี้ยง"
+      "งานเลี้ยง",
+      "ปาร์ตี้เจ้าหญิง",
+      "ชายหาด",
+      "กิจกรรมคริสต์มาส"
     ],
     "switchTheme": "เปลี่ยนธีม",
     "themeLabel": "ธีม",
@@ -956,7 +1025,10 @@ window.bestieStrings = {
       "ไปงานวันเกิดเราจะใส่ชุดไหน 🎂 ถ้าทายถูก 6 ข้อ สงสัยแอบเปิดตู้เสื้อผ้าเราแน่เลย",
       "แค่รู้สีโปรดเรายังไม่พอนะ 🎤 ลองทายดูสิว่าเราจะแต่งตัวยังไงไปคอนเสิร์ต",
       "เช้าวันจันทร์ง่วงแค่ไหน ชุดไปทำงานก็ต้องดูดี 💼 ทายสิว่าเราเลือกอะไรบ้าง",
-      "ถ้าเราได้ไปงานเลี้ยงมื้อค่ำสุดหรู จะแต่งตัวยังไง ✨ ทายครบ 6 ข้อแล้วส่งคะแนนมาดูหน่อย!"
+      "ถ้าเราได้ไปงานเลี้ยงมื้อค่ำสุดหรู จะแต่งตัวยังไง ✨ ทายครบ 6 ข้อแล้วส่งคะแนนมาดูหน่อย!",
+      "ได้บัตรเชิญไปปาร์ตี้เจ้าหญิงแล้ว 👑 ก่อนเที่ยงคืนจะทายถูกทั้ง 6 ข้อไหมว่าเราเลือกอะไร?",
+      "ไปทะเลทีแทบขนไปทั้งตู้ 🌊 ลองทายดูสิว่าสุดท้ายเราเลือกอะไรไปชายหาดบ้าง!",
+      "รู้ใจเรามากกว่าซานต้าไหม 🎄 ลองทายลุควันคริสต์มาสของเราแล้วส่งคะแนนมาอวดหน่อย!"
     ]
   }
 };

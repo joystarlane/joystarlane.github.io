@@ -10,7 +10,11 @@
   let lang = [new URLSearchParams(location.search).get('lang'),
     ...(navigator.languages || [navigator.language]).map(code => code.toLowerCase().split('-')[0])
   ].find(hasLanguage) || 'en';
-  const scenes = ['Park','Date','School','Shopping','Cafe','Picnic','Sports','Birthday','Concert','Office','Banquet'];
+  // Index 0 is the tutorial, 1–10 are web creator themes, 11–13 are game events.
+  const creatorThemeCount = 10;
+  const gameEvents = new Map([[1002, 11], [1003, 12], [1004, 13]]);
+  const scenes = ['Park','Date','School','Shopping','Cafe','Picnic','Sports','Birthday','Concert','Office','Banquet',
+    'Princess','Seaside','Christmas'];
   let t, round, choices, guessing, pending, epoch = 0;
   const sound = button('', '', () => {
     muted = !muted;
@@ -117,8 +121,8 @@
     // Give a returning player a different occasion without an extra start screen.
     guessing = false;
     choices = [];
-    if (previous >= 1 && previous <= 10) {
-      const next = 1 + Math.floor(Math.random() * 9);
+    if (previous >= 1 && previous <= creatorThemeCount) {
+      const next = 1 + Math.floor(Math.random() * (creatorThemeCount - 1));
       round = quiz.make(next >= previous ? next + 1 : next);
     } else round = quiz.make();
     render();
@@ -196,7 +200,9 @@
   // The first web challenges used theme 0 with the date backdrop.
   // 1001 is the game's special tutorial in the amusement park.
   function themeIndex() {
-    return round.theme === 1001 ? 0 : (round.theme > 0 && round.theme < scenes.length ? round.theme : 1);
+    if (round.theme === 1001) return 0;
+    if (round.source === 0 && gameEvents.has(round.theme)) return gameEvents.get(round.theme);
+    return round.theme >= 1 && round.theme <= creatorThemeCount ? round.theme : 1;
   }
   function themeName() { return t.themes[themeIndex()]; }
   function occasion(step) {
@@ -207,7 +213,7 @@
       const view = epoch;
       const select = el('select');
       select.setAttribute('aria-label',t.switchTheme);
-      t.themes.slice(1).forEach((name,i) => {
+      t.themes.slice(1, creatorThemeCount + 1).forEach((name,i) => {
         select.add(new Option(name, i + 1, false, round.theme === i + 1));
       });
       select.onchange = () => {
